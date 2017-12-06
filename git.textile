@@ -19,5 +19,6 @@ git push
 合并分支（把分支切合并到master）
 git checkout master
 pull master 
-git merge  20171204_dev_complaint
+git merge --no-ff 20171204_dev_complaint
+git push
 
