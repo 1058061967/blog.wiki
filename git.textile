@@ -16,3 +16,8 @@ git  push origin :20171204_dev_xwq
 git chekout -b 20171204_fix_xwq
 git push
 
+合并分支（把分支切合并到master）
+git checkout master
+pull master 
+git merge  20171204_dev_complaint
+
