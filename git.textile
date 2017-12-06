@@ -22,3 +22,65 @@ pull master
 git merge --no-ff 20171204_dev_complaint
 git push
 
+******************************
+配置：
+git config --list
+git config --global push.default simple
+git config --global merge.ff false
+
+分支命名规则：
+改bug:	yyyymmdd_fix_abc
+开发新功能：yyyymmdd_dev_abc
+
+基于master创建新分支：
+git checkout master
+git pull origin master
+git branch xxxx
+git checkout xxxx
+git push --set-upstream origin xxxx
+
+检出分支：
+git fetch	第一次检出新分支，需要执行此操作。
+git checkout xxxx
+
+提交代码：(建议用TortoiseGit)
+git checkout xxxx
+git add -A
+git commit -m "abcdefg"
+git push origin xxxx
+
+结束分支（把代码合并到master分支）：
+git checkout xxxx
+git pull origin xxxx
+git checkout master
+git pull origin master
+git merge --no-ff xxxx
+git push origin master
+
+删除本地分支：
+git branch -d xxxx
+
+删除远程分支：
+git push origin  :xxxx
+
+合并（把源分支的代码合并到目标分支）：
+git checkout 源分支名
+git pull origin 源分支名
+git checkout 目标分支
+git pull origin 目标分支名
+git merge --no-ff 源分支名
+git push origin 目标分支名
+
+恢复以前的代码：
+git reset --hard HEAD 	代码没有commit之前，恢复到上一次commit的代码。
+git reset --hard HEAD^ 	还没有push之前，撤销最新的commit，代码恢复到上上一次的commit。
+git reset --soft HEAD^ 	还没有push之前，撤销最新的commit，代码不变。
+
+暂存工作：
+git stash
+git stash list
+git stash pop
+git stash apply
+git stash drop
+git stash clear
+
